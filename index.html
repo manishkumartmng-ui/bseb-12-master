@@ -223,7 +223,7 @@
   html.kbd .opt .klbl{display:inline-block}
   html.kbd :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
-</head
+
 <meta name="theme-color" content="#4338ca">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -249,7 +249,6 @@
   .up-btn-sm{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;
     padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 
-  /* Language / Subject Switcher Bar */
   .up-subj-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);
     border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:var(--shadow);flex-wrap:wrap}
   .up-subj-lbl{font-size:12.5px;font-weight:800;color:var(--ink2)}
@@ -270,7 +269,6 @@
     border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;margin-bottom:10px}
   .up-hero-title{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 6px}
   .up-hero-quote{font-size:13px;line-height:1.45;opacity:.92;margin:0 0 16px;max-width:480px}
-  .up-hero-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .up-cta{border:none;border-radius:13px;padding:13px 22px;font-size:15px;font-weight:800;
     background:#ffffff;color:#312e81;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;
     box-shadow:0 6px 20px rgba(0,0,0,.22);transition:transform .16s}
@@ -306,7 +304,7 @@
   .up-card b{display:block;font-size:14px;margin-bottom:2px}
   .up-card span{display:block;font-size:12px;color:var(--ink2);line-height:1.35}
 
-  .up-modal{position:fixed;inset:0;z-index:110;background:rgba(8,12,22,.62);display:none;align-items:center;justify-content:center;padding:14px}
+  .up-modal{position:fixed;inset:0;z-index:115;background:rgba(8,12,22,.62);display:none;align-items:center;justify-content:center;padding:14px}
   .up-modal.on{display:flex}
   .up-mbox{background:var(--card);border-radius:18px;width:100%;max-width:580px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.3)}
   .up-fgrp{margin-bottom:12px}
@@ -325,9 +323,27 @@
   .up-mtbl th,.up-mtbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   .up-mtbl th{background:var(--soft);color:var(--ink2);font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap}
   .up-mtbl .sec-row td{background:var(--accentSoft);color:var(--accent);font-weight:800;font-size:12px}
+
+  /* Side Drawer inside #upWriterApp */
+  .up-scrim{position:fixed;inset:0;background:rgba(8,12,22,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:95}
+  .up-scrim.show{opacity:1;pointer-events:auto}
+  .up-drawer{position:fixed;top:0;left:0;height:100%;width:min(88vw,350px);z-index:100;background:var(--card);
+    border-right:1px solid var(--line);transform:translateX(-103%);transition:transform .28s cubic-bezier(.3,.9,.3,1);
+    display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.22)}
+  .up-drawer.open{transform:none}
+
+  /* English Long Questions Tabs */
+  .up-tabs-row{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--line);flex:0 0 auto}
+  .up-tabs-row button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;
+    padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .up-tabs-row button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .up-qa-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+  .up-qa-q{font-size:14.5px;font-weight:700;line-height:1.45;margin-bottom:8px}
+  .up-qa-a{margin-top:9px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:13.5px;line-height:1.5;border-left:3.5px solid var(--accent);display:none}
+  .up-qa-a.show{display:block}
 </style>
 
->
+</head>
 <body>
 <div class="app">
   <div class="topbar">
@@ -2443,10 +2459,10 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
 <!-- HOME DASHBOARD OVERLAY -->
 <div class="up-ov on" id="upHome">
   <div class="up-top">
-    <button class="iconbtn" id="upHomeMenuBtn" type="button" title="Chapters Menu">&#9776;</button>
+    <button class="iconbtn" id="upHomeMenuBtn" type="button" title="Menu">&#9776;</button>
     <div class="tb-title">
       <div class="t1">DIGICATION</div>
-      <div class="t2" id="upTopSub">हिंदी (29) + English (21) &middot; 50 PDF Notes &amp; Practice</div>
+      <div class="t2" id="upTopSub">हिंदी (29) + English (21) &middot; Complete Board App</div>
     </div>
     <button class="iconbtn" id="upSoundBtn" type="button" title="Sound On/Off">&#128266;</button>
     <button class="iconbtn" id="upThemeBtn" type="button" title="Dark/Light Mode">&#127769;</button>
@@ -2476,12 +2492,10 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
 
       <div class="up-hero">
         <div class="up-hero-left">
-          <div class="up-badge" id="upHeroBadge">&#10024; BSEB Class 12 &middot; Hindi + English Mastery</div>
+          <div class="up-badge" id="upHeroBadge">&#10024; DIGICATION &middot; Hindi + English</div>
           <h1 class="up-hero-title" id="upHeroTitle">हिंदी दिगंत + English Rainbow अभ्यास</h1>
           <p class="up-hero-quote" id="upQuote">“हर दिन थोड़ा अभ्यास आपको बोर्ड परीक्षा में पूरे अंक दिला सकता है।”</p>
-          <div class="up-hero-acts">
-            <button class="up-cta" id="upStartBtn" type="button">&#9654; Start Practice (अभ्यास शुरू करें)</button>
-          </div>
+          <button class="up-cta" id="upStartBtn" type="button">&#9654; Start Practice (अभ्यास शुरू करें)</button>
         </div>
         <div class="up-anim" aria-hidden="true">
           <div class="up-ring"><div class="up-dot"></div></div>
@@ -2502,7 +2516,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
 
       <div class="up-stats4">
         <div class="up-stat"><div class="sk">Daily Streak</div><div class="sv" id="upStreak">0 &#128293;</div><div class="ss">Days active</div></div>
-        <div class="up-stat"><div class="sk">Writers XP</div><div class="sv" id="upXp">0 &#9889;</div><div class="ss">Practice points</div></div>
+        <div class="up-stat"><div class="sk">Total XP</div><div class="sv" id="upXp">0 &#9889;</div><div class="ss">Board points</div></div>
         <div class="up-stat"><div class="sk">Accuracy</div><div class="sv" id="upAcc">0%</div><div class="ss" id="upAccSub">0 / 0 correct</div></div>
         <div class="up-stat"><div class="sk">Mistakes Bank</div><div class="sv" id="upWrong">0</div><div class="ss">Need revision</div></div>
       </div>
@@ -2510,11 +2524,19 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
       <div class="up-grid" id="upHomeGrid">
         <button class="up-card good" id="upGoWritersBtn" type="button">
           <div class="up-ic">&#9997;</div>
-          <div><b id="upCWritersT">Writers, Poets &amp; Dates Practice</b><span id="upCWritersS">Hindi + English (250 MCQ + जन्म–निधन, विधा)</span></div>
+          <div><b id="upCWritersT">Writers, Poets &amp; Chapter Quiz</b><span id="upCWritersS">Hindi + English MCQ + जन्म–निधन, विधा</span></div>
         </button>
         <button class="up-card" id="upGoNotesBtn" type="button">
           <div class="up-ic">&#128196;</div>
-          <div><b id="upCNotesT">All Chapter PDF Notes (50 PDFs)</b><span id="upCNotesS">29 हिंदी + 21 English (Prose &amp; Poetry) + Writers Sheets</span></div>
+          <div><b id="upCNotesT">All Chapter PDF Notes (50+ PDFs)</b><span id="upCNotesS">29 हिंदी + 21 English (Prose &amp; Poetry) + Sheets</span></div>
+        </button>
+        <button class="up-card" id="upGoGrmBtn" type="button">
+          <div class="up-ic">&#128221;</div>
+          <div><b id="upCGrmT">Grammar Practice (व्याकरण / English)</b><span id="upCGrmS">हिंदी व्याकरण व English Grammar (Modals, Voice, Tense)</span></div>
+        </button>
+        <button class="up-card" id="upGoLongBtn" type="button">
+          <div class="up-ic">&#128214;</div>
+          <div><b id="upCLongT">Long Questions (Chapter-wise)</b><span id="upCLongS">हिंदी लंबे प्रश्न (29) + English Q&amp;A (21)</span></div>
         </button>
         <button class="up-card" id="upGoTableBtn" type="button">
           <div class="up-ic">&#128203;</div>
@@ -2532,21 +2554,18 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
           <div class="up-ic">&#128218;</div>
           <div><b>दिगंत भाग 2 — चैप्टर क्विज़ (29 पाठ)</b><span>गद्य, पद्य और प्रतिपूर्ति के सभी अध्याय-वार प्रश्न</span></div>
         </button>
-        <button class="up-card" id="upGoGrmBtn" type="button" data-hi-only="1">
-          <div class="up-ic">&#128221;</div>
-          <div><b>हिंदी व्याकरण एवं लंबे प्रश्न</b><span>संधि, समास, उपसर्ग-प्रत्यय और दीर्घ उत्तरीय प्रश्न</span></div>
-        </button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- INTEGRATED WRITERS & DATES PRACTICE OVERLAY -->
+<!-- ENGLISH + WRITERS PRACTICE APP WITH FULL SIDE DRAWER -->
 <div class="up-ov" id="upWriterApp">
   <div class="up-top">
+    <button class="iconbtn" id="upWMenuBtn" type="button" title="Side Panel">&#9776;</button>
     <button class="iconbtn" id="upWBackHome" type="button" title="Home">&#127968;</button>
     <div class="tb-title">
-      <div class="t1" id="upWTtl">Writers &amp; Dates Practice</div>
+      <div class="t1" id="upWTtl">DIGICATION Practice</div>
       <div class="t2" id="upWSub">Question 1 of 20</div>
       <div class="pbar"><i id="upWProg"></i></div>
     </div>
@@ -2558,7 +2577,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     <div class="qcard">
       <div class="qhead">
         <span class="n" id="upWQLabel">QUESTION 1</span>
-        <span class="tag" id="upWQTag">Hindi &amp; English</span>
+        <span class="tag" id="upWQTag">English / Writers</span>
       </div>
       <div class="qbody" id="upWQBox"></div>
     </div>
@@ -2566,6 +2585,76 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
       <button id="upWPrev" type="button">&larr; Previous</button>
       <button id="upWNext" class="primary" type="button">Next &rarr;</button>
     </div>
+  </div>
+</div>
+
+<!-- SIDE DRAWER FOR ENGLISH & WRITERS PRACTICE -->
+<div class="up-scrim" id="upWScrim"></div>
+<aside class="up-drawer" id="upWDrawer">
+  <div class="dhead">
+    <div class="dt">
+      <h3 id="upWDrwTtl">DIGICATION &middot; Side Panel</h3>
+      <p id="upWDrwSub">Chapters, Grammar &amp; Practice Set</p>
+    </div>
+    <button class="iconbtn" id="upWCloseDrw" type="button">&#10005;</button>
+  </div>
+  <div class="dbody">
+    <div class="sect">Section / Topic &mdash; tap to switch</div>
+    <div class="chlist" id="upWChList"></div>
+
+    <div class="sect">Question Type</div>
+    <div class="setchips" id="upWTypeChips">
+      <button type="button" data-qt="all" class="on">All</button>
+      <button type="button" data-qt="chapter">Chapter MCQ</button>
+      <button type="button" data-qt="author">Writer / Poet</button>
+      <button type="button" data-qt="genre">Genre</button>
+      <button type="button" data-qt="dob">Born</button>
+      <button type="button" data-qt="dod">Died</button>
+    </div>
+
+    <div class="sect">Practice Set Size</div>
+    <div class="setchips" id="upWSetChips">
+      <button type="button" data-n="10">10</button>
+      <button type="button" data-n="20" class="on">20</button>
+      <button type="button" data-n="30">30</button>
+      <button type="button" data-n="50">50</button>
+      <button type="button" data-n="0">All</button>
+    </div>
+
+    <div class="sect">Actions</div>
+    <div class="tiles">
+      <button class="tile accent" id="upWDHome" type="button"><span class="ic">&#127968;</span><span>Home</span><span class="sub">Dashboard</span></button>
+      <button class="tile" id="upWDRes" type="button"><span class="ic">&#10003;</span><span>Result</span><span class="sub">Score &amp; review</span></button>
+      <button class="tile" id="upWDTable" type="button"><span class="ic">&#128203;</span><span>Master Table</span><span class="sub">50 Chapters</span></button>
+      <button class="tile" id="upWDNotes" type="button"><span class="ic">&#128196;</span><span>PDF Notes</span><span class="sub">Open PDFs</span></button>
+      <button class="tile" id="upWDLong" type="button"><span class="ic">&#128214;</span><span>Long Q&amp;A</span><span class="sub">English 21 Ch</span></button>
+      <button class="tile" id="upWDRestart" type="button"><span class="ic">&#8635;</span><span>Restart</span><span class="sub">Reshuffle</span></button>
+    </div>
+
+    <div class="sect">Appearance &amp; Sound</div>
+    <div class="row">
+      <div><div class="rl">Dark mode</div><div class="rs">Night reading</div></div>
+      <button class="switch" id="upWThemeSw" type="button"><i></i></button>
+    </div>
+    <div class="row">
+      <div><div class="rl">Sound effects</div><div class="rs">Answer chime</div></div>
+      <button class="switch on" id="upWSoundSw" type="button"><i></i></button>
+    </div>
+
+    <div class="sect">Question Palette</div>
+    <div id="upWPalette" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px"></div>
+  </div>
+</aside>
+
+<!-- ENGLISH LONG & SHORT QUESTIONS OVERLAY -->
+<div class="up-ov" id="upEnLov">
+  <div class="up-top">
+    <button class="iconbtn" id="upEnLovClose" type="button">&#10005;</button>
+    <div class="tb-title"><div class="t1">English Long &amp; Short Questions &middot; Chapter-wise (21)</div></div>
+  </div>
+  <div class="up-tabs-row" id="upEnLovTabs"></div>
+  <div class="up-body">
+    <div class="up-wrap" id="upEnLovBody"></div>
   </div>
 </div>
 
@@ -2663,11 +2752,13 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
       <div class="up-fgrp">
         <label>1. विषय / मॉड्यूल चुनें (Module)</label>
         <div class="setchips" id="upLModChips">
-          <button type="button" data-mod="writers" class="on">Writers &amp; Dates (Hindi + Eng)</button>
-          <button type="button" data-mod="digant">दिगंत चैप्टर क्विज़ (29 पाठ)</button>
-          <button type="button" data-mod="grammar">हिंदी व्याकरण</button>
-          <button type="button" data-mod="long">लंबे प्रश्न</button>
-          <button type="button" data-mod="notes">PDF नोट्स (50)</button>
+          <button type="button" data-mod="writers" class="on">Chapter &amp; Writers Quiz</button>
+          <button type="button" data-mod="en_grm">English Grammar (8 Topics)</button>
+          <button type="button" data-mod="en_long">English Long Questions</button>
+          <button type="button" data-mod="digant">दिगंत चैप्टर क्विज़ (29)</button>
+          <button type="button" data-mod="hi_grm">हिंदी व्याकरण</button>
+          <button type="button" data-mod="hi_long">हिंदी लंबे प्रश्न</button>
+          <button type="button" data-mod="notes">PDF नोट्स (50+)</button>
         </div>
       </div>
       <div id="upLWritersOpts">
@@ -2679,6 +2770,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
           <label>3. प्रश्न का प्रकार (Type)</label>
           <div class="setchips" id="upLTypeChips">
             <button type="button" data-qt="all" class="on">All</button>
+            <button type="button" data-qt="chapter">Chapter MCQ</button>
             <button type="button" data-qt="author">Writer / Poet</button>
             <button type="button" data-qt="genre">Genre / विधा</button>
             <button type="button" data-qt="dob">जन्म (DOB)</button>
@@ -2710,6 +2802,9 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
 (function(){
   "use strict";
   var WDATA = [{"id": "hg01", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 1, "ch": "बातचीत", "au": "बालकृष्ण भट्ट", "gen": "ललित निबंध", "dob": "23 जून 1844", "dod": "20 जुलाई 1914"}, {"id": "hg02", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 2, "ch": "उसने कहा था", "au": "चंद्रधर शर्मा 'गुलेरी'", "gen": "कहानी", "dob": "7 जुलाई 1883", "dod": "12 सितंबर 1922"}, {"id": "hg03", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 3, "ch": "संपूर्ण क्रांति", "au": "जयप्रकाश नारायण", "gen": "भाषण", "dob": "11 अक्टूबर 1902", "dod": "8 अक्टूबर 1979"}, {"id": "hg04", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 4, "ch": "अर्धनारीश्वर", "au": "रामधारी सिंह 'दिनकर'", "gen": "निबंध", "dob": "23 सितंबर 1908", "dod": "24 अप्रैल 1974"}, {"id": "hg05", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 5, "ch": "रोज", "au": "सच्चिदानंद हीरानंद वात्स्यायन 'अज्ञेय'", "gen": "कहानी", "dob": "7 मार्च 1911", "dod": "4 अप्रैल 1987"}, {"id": "hg06", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 6, "ch": "एक लेख और एक पत्र", "au": "भगत सिंह", "gen": "लेख एवं पत्र", "dob": "28 सितंबर 1907", "dod": "23 मार्च 1931 (शहादत)"}, {"id": "hg07", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 7, "ch": "ओ सदानीरा", "au": "जगदीशचंद्र माथुर", "gen": "निबंध", "dob": "16 जुलाई 1917", "dod": "14 मई 1978"}, {"id": "hg08", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 8, "ch": "सिपाही की माँ", "au": "मोहन राकेश", "gen": "एकांकी", "dob": "8 जनवरी 1925", "dod": "3 दिसंबर 1972"}, {"id": "hg09", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 9, "ch": "प्रगीत और समाज", "au": "नामवर सिंह", "gen": "आलोचनात्मक निबंध", "dob": "28 जुलाई 1927", "dod": "19 फरवरी 2019"}, {"id": "hg10", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 10, "ch": "जूठन", "au": "ओमप्रकाश वाल्मीकि", "gen": "दलित आत्मकथा", "dob": "30 जून 1950", "dod": "17 नवंबर 2013"}, {"id": "hg11", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 11, "ch": "हँसते हुए मेरा अकेलापन", "au": "मलयज (भरतजी श्रीवास्तव)", "gen": "डायरी", "dob": "सन् 1935", "dod": "26 अप्रैल 1982"}, {"id": "hg12", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 12, "ch": "तिरिछ", "au": "उदय प्रकाश", "gen": "कहानी", "dob": "1 जनवरी 1952", "dod": "जीवित (समकालीन)"}, {"id": "hg13", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 13, "ch": "शिक्षा", "au": "जे. कृष्णमूर्ति", "gen": "संभाषण", "dob": "12 मई 1895", "dod": "17 फरवरी 1986"}, {"id": "hp01", "subj": "hi", "sec": "hi_prat", "secName": "हिंदी प्रतिपूर्ति", "no": 1, "ch": "रस्सी का टुकड़ा", "au": "गाइ-डि मोपासाँ (फ्रांस)", "gen": "कहानी", "dob": "5 अगस्त 1850", "dod": "6 जुलाई 1893"}, {"id": "hp02", "subj": "hi", "sec": "hi_prat", "secName": "हिंदी प्रतिपूर्ति", "no": 2, "ch": "क्लर्क की मौत", "au": "अंतोन चेखव (रूस)", "gen": "कहानी", "dob": "29 जनवरी 1860", "dod": "15 जुलाई 1904"}, {"id": "hp03", "subj": "hi", "sec": "hi_prat", "secName": "हिंदी प्रतिपूर्ति", "no": 3, "ch": "पेशगी", "au": "हेनरी लोपेज (कांगो)", "gen": "कहानी", "dob": "12 सितंबर 1937", "dod": "2 नवंबर 2023"}, {"id": "hpa01", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 1, "ch": "कड़बक", "au": "मलिक मुहम्मद जायसी", "gen": "भक्तिकाल (सूफी)", "dob": "अनुमानतः 1492 ई.", "dod": "अनुमानतः 1548 ई."}, {"id": "hpa02", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 2, "ch": "पद (सूरदास)", "au": "सूरदास", "gen": "भक्तिकाल (कृष्ण)", "dob": "अनुमानतः 1478 ई.", "dod": "1583 ई."}, {"id": "hpa03", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 3, "ch": "पद (तुलसीदास)", "au": "तुलसीदास", "gen": "भक्तिकाल (राम)", "dob": "1543 ई.", "dod": "1623 ई."}, {"id": "hpa04", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 4, "ch": "छप्पय", "au": "नाभादास", "gen": "भक्तिकाल (छप्पय)", "dob": "अनुमानतः 1570 ई.", "dod": "अज्ञात (~1600 ई. तक)"}, {"id": "hpa05", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 5, "ch": "कवित्त", "au": "भूषण", "gen": "रीतिकाल (वीर रस)", "dob": "अनुमानतः 1613 ई.", "dod": "अनुमानतः 1715 ई."}, {"id": "hpa06", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 6, "ch": "तुमुल कोलाहल कलह में", "au": "जयशंकर प्रसाद", "gen": "छायावाद (काव्य)", "dob": "30 जनवरी 1889", "dod": "15 नवंबर 1937"}, {"id": "hpa07", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 7, "ch": "पुत्र वियोग", "au": "सुभद्रा कुमारी चौहान", "gen": "शोकगीत", "dob": "16 अगस्त 1904", "dod": "15 फरवरी 1948"}, {"id": "hpa08", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 8, "ch": "उषा", "au": "शमशेर बहादुर सिंह", "gen": "प्रयोगवाद / नई कविता", "dob": "13 जनवरी 1911", "dod": "12 मई 1993"}, {"id": "hpa09", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 9, "ch": "जन-जन का चेहरा एक", "au": "गजानन माधव मुक्तिबोध", "gen": "प्रगतिशील / नई कविता", "dob": "13 नवंबर 1917", "dod": "11 सितंबर 1964"}, {"id": "hpa10", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 10, "ch": "अधिनायक", "au": "रघुवीर सहाय", "gen": "नई कविता (व्यंग्य)", "dob": "9 दिसंबर 1929", "dod": "30 दिसंबर 1990"}, {"id": "hpa11", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 11, "ch": "प्यारे नन्हे बेटे को", "au": "विनोद कुमार शुक्ल", "gen": "समकालीन कविता", "dob": "1 जनवरी 1937", "dod": "23 दिसंबर 2025"}, {"id": "hpa12", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 12, "ch": "हार-जीत", "au": "अशोक वाजपेयी", "gen": "गद्य कविता", "dob": "16 जनवरी 1941", "dod": "जीवित (समकालीन)"}, {"id": "hpa13", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 13, "ch": "गाँव का घर", "au": "ज्ञानेंद्रपति", "gen": "समकालीन कविता", "dob": "1 जनवरी 1950", "dod": "जीवित (समकालीन)"}, {"id": "ep01", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 1, "ch": "Indian Civilisation and Culture", "au": "Mahatma Gandhi", "gen": "Essay", "dob": "2 Oct 1869", "dod": "30 Jan 1948"}, {"id": "ep02", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 2, "ch": "Bharat Is My Home", "au": "Dr. Zakir Hussain", "gen": "Speech", "dob": "8 Feb 1897", "dod": "3 May 1969"}, {"id": "ep03", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 3, "ch": "A Pinch of Snuff", "au": "Manohar Malgonkar", "gen": "Short Story", "dob": "12 Jul 1913", "dod": "14 Jun 2010"}, {"id": "ep04", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 4, "ch": "I Have a Dream", "au": "Martin Luther King Jr.", "gen": "Speech", "dob": "15 Jan 1929", "dod": "4 Apr 1968"}, {"id": "ep05", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 5, "ch": "Ideas That Have Helped Mankind", "au": "Bertrand Russell", "gen": "Essay", "dob": "18 May 1872", "dod": "2 Feb 1970"}, {"id": "ep06", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 6, "ch": "The Artist", "au": "Shiga Naoya", "gen": "Short Story", "dob": "20 Feb 1883", "dod": "21 Oct 1971"}, {"id": "ep07", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 7, "ch": "A Child Is Born", "au": "Germaine Greer", "gen": "Essay", "dob": "29 Jan 1939", "dod": "Living"}, {"id": "ep08", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 8, "ch": "How Free Is The Press", "au": "Dorothy L. Sayers", "gen": "Essay", "dob": "13 Jun 1893", "dod": "17 Dec 1957"}, {"id": "ep09", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 9, "ch": "The Earth", "au": "H. E. Bates", "gen": "Short Story", "dob": "16 May 1905", "dod": "29 Jan 1974"}, {"id": "ep10", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 10, "ch": "India Through a Traveller's Eyes", "au": "Pearl S. Buck", "gen": "Travelogue / Essay", "dob": "26 Jun 1892", "dod": "6 Mar 1973"}, {"id": "ep11", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 11, "ch": "A Marriage Proposal", "au": "Anton Chekhov", "gen": "One-Act Comedy", "dob": "29 Jan 1860", "dod": "15 Jul 1904"}, {"id": "epo01", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 1, "ch": "Sweetest Love, I Do Not Goe", "au": "John Donne", "gen": "Metaphysical Lyric", "dob": "1572", "dod": "31 Mar 1631"}, {"id": "epo02", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 2, "ch": "Song of Myself", "au": "Walt Whitman", "gen": "Free Verse Lyric", "dob": "31 May 1819", "dod": "26 Mar 1892"}, {"id": "epo03", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 3, "ch": "Now the Leaves Are Falling Fast", "au": "W. H. Auden", "gen": "Modernist Lyric", "dob": "21 Feb 1907", "dod": "29 Sep 1973"}, {"id": "epo04", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 4, "ch": "Ode to Autumn", "au": "John Keats", "gen": "Romantic Ode", "dob": "31 Oct 1795", "dod": "23 Feb 1821"}, {"id": "epo05", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 5, "ch": "An Epitaph", "au": "Walter de la Mare", "gen": "Elegiac Lyric", "dob": "25 Apr 1873", "dod": "22 Jun 1956"}, {"id": "epo06", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 6, "ch": "The Soldier", "au": "Rupert Brooke", "gen": "War Sonnet", "dob": "3 Aug 1887", "dod": "23 Apr 1915"}, {"id": "epo07", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 7, "ch": "Macavity: The Mystery Cat", "au": "T. S. Eliot", "gen": "Light Verse", "dob": "26 Sep 1888", "dod": "4 Jan 1965"}, {"id": "epo08", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 8, "ch": "Fire-Hymn", "au": "Keki N. Daruwalla", "gen": "Free Verse Lyric", "dob": "24 Jan 1937", "dod": "26 Sep 2024"}, {"id": "epo09", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 9, "ch": "Snake", "au": "D. H. Lawrence", "gen": "Narrative Free Verse", "dob": "11 Sep 1885", "dod": "2 Mar 1930"}, {"id": "epo10", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 10, "ch": "My Grandmother's House", "au": "Kamala Das", "gen": "Confessional Lyric", "dob": "31 Mar 1934", "dod": "31 May 2009"}];
+  var EN_CHAPS = [{"id": "ec01a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "1. Indian Civilisation & Culture", "q": "Who said, 'I am no hater of the West'?", "ans": "Mahatma Gandhi", "opts": ["Mahatma Gandhi", "Dr. Zakir Hussain", "Bertrand Russell", "Pearl S. Buck"], "exp": "Mahatma Gandhi wrote 'Indian Civilisation and Culture'."}, {"id": "ec01b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "1. Indian Civilisation & Culture", "q": "According to Gandhi, the mind is a ______; the more it gets, the more it wants.", "ans": "restless bird", "opts": ["restless bird", "calm ocean", "wandering cloud", "golden cage"], "exp": "Gandhi compares the human mind to a restless bird that remains unsatisfied."}, {"id": "ec01c", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "1. Indian Civilisation & Culture", "q": "Our ancestors dissuaded us from ______ and pleasures.", "ans": "luxuries", "opts": ["luxuries", "hard work", "education", "farming"], "exp": "Indian civilisation elevates moral being by limiting indulgences and luxuries."}, {"id": "ec02a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "2. Bharat Is My Home", "q": "When did Dr. Zakir Hussain deliver the speech 'Bharat Is My Home'?", "ans": "1967", "opts": ["1967", "1947", "1950", "1969"], "exp": "He delivered this speech in 1967 after taking the oath as President of India."}, {"id": "ec02b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "2. Bharat Is My Home", "q": "Who did Dr. Zakir Hussain call the 'prime instrument of national purpose'?", "ans": "Education", "opts": ["Education", "Politics", "Industry", "Agriculture"], "exp": "Dr. Zakir Hussain emphasized education as the prime instrument of national purpose."}, {"id": "ec02c", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "2. Bharat Is My Home", "q": "Earlier, Dr. Zakir Hussain had served as the Governor of ______ .", "ans": "Bihar", "opts": ["Bihar", "Uttar Pradesh", "Maharashtra", "Punjab"], "exp": "Before becoming President, he served as the Governor of Bihar."}, {"id": "ec03a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "3. A Pinch of Snuff", "q": "Who is the main comic character in 'A Pinch of Snuff'?", "ans": "Nanukaka", "opts": ["Nanukaka", "Ratan", "Sohanlal", "Barkat Ali"], "exp": "Nanukaka is the narrator's maternal uncle who comes to Delhi to meet a Minister."}, {"id": "ec03b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "3. A Pinch of Snuff", "q": "Nanukaka travelled in Second Class on a ______ Class ticket.", "ans": "Third", "opts": ["Third", "First", "AC", "Sleeper"], "exp": "He travelled in 2nd class on a 3rd class ticket and charmed the ticket collector."}, {"id": "ec03c", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "3. A Pinch of Snuff", "q": "What was the narrator's post in the government in 'A Pinch of Snuff'?", "ans": "Under-Secretary on probation", "opts": ["Under-Secretary on probation", "Cabinet Minister", "Ambassador", "Collector"], "exp": "The narrator was an Under-Secretary on probation."}, {"id": "ec04a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "4. I Have a Dream", "q": "Where did Martin Luther King Jr. deliver the 'I Have a Dream' speech on 28 Aug 1963?", "ans": "Lincoln Memorial, Washington D.C.", "opts": ["Lincoln Memorial, Washington D.C.", "White House", "New York Times Square", "Alabama Capitol"], "exp": "Delivered at the Lincoln Memorial in Washington, D.C. in 1963."}, {"id": "ec04b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "4. I Have a Dream", "q": "Martin Luther King Jr. received the Nobel Peace Prize in ______ .", "ans": "1964", "opts": ["1964", "1960", "1968", "1955"], "exp": "He won the Nobel Peace Prize in 1964 for his non-violent civil rights struggle."}, {"id": "ec04c", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "4. I Have a Dream", "q": "Which state is described as 'sweltering with the heat of injustice and oppression'?", "ans": "Mississippi", "opts": ["Mississippi", "Texas", "California", "Ohio"], "exp": "He spoke of Mississippi being transformed into an oasis of freedom and justice."}, {"id": "ec05a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "5. Ideas That Have Helped Mankind", "q": "Bertrand Russell was a British philosopher, mathematician, and ______ .", "ans": "Nobel Laureate", "opts": ["Nobel Laureate", "Prime Minister", "Novelist", "Soldier"], "exp": "Russell won the Nobel Prize in Literature in 1950."}, {"id": "ec05b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "5. Ideas That Have Helped Mankind", "q": "According to Russell, the two broad categories of ideas that helped mankind are knowledge/technique and ______ .", "ans": "moral and political ideas", "opts": ["moral and political ideas", "warfare and weapons", "superstitions", "wealth alone"], "exp": "Russell divides helpful ideas into knowledge/technique and moral/political ideas."}, {"id": "ec06a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "6. The Artist", "q": "What was Seibei's hobby in 'The Artist'?", "ans": "Collecting gourds", "opts": ["Collecting gourds", "Painting portraits", "Playing cricket", "Reading poetry"], "exp": "Seibei was a 12-year-old Japanese boy passionate about polishing and collecting gourds."}, {"id": "ec06b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "6. The Artist", "q": "How much did Seibei pay for the special five-inch gourd from the old woman?", "ans": "Ten sen", "opts": ["Ten sen", "Fifty yen", "One hundred yen", "Five sen"], "exp": "He bought it for ten sen, and the curio-dealer later sold it for 600 yen."}, {"id": "ec07a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "7. A Child Is Born", "q": "'A Child Is Born' is an extract from Germaine Greer's book ______ .", "ans": "Sex and Destiny", "opts": ["Sex and Destiny", "The Female Eunuch", "The Whole Woman", "Change"], "exp": "Taken from 'Sex and Destiny: The Politics of Human Fertility' (1984)."}, {"id": "ec07b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "7. A Child Is Born", "q": "In traditional societies (like Bangladesh/India), a pregnant woman goes to live at her ______ house.", "ans": "mother's", "opts": ["mother's", "uncle's", "friend's", "neighbour's"], "exp": "She goes to her mother's home where she receives warmth, care, and family support."}, {"id": "ec08a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "8. How Free Is The Press", "q": "According to Dorothy L. Sayers, the press is chiefly controlled by two factors: advertisers and ______ .", "ans": "the owner / proprietor", "opts": ["the owner / proprietor", "school teachers", "farmers", "soldiers"], "exp": "Sayers argues that proprietors and advertisers restrict true press freedom."}, {"id": "ec08b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "8. How Free Is The Press", "q": "Dorothy L. Sayers was one of the first women to graduate from ______ University.", "ans": "Oxford", "opts": ["Oxford", "Cambridge", "Harvard", "Delhi"], "exp": "She graduated from Somerville College, Oxford."}, {"id": "ec09a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "9. The Earth", "q": "What was the name of Johnson's simple-minded son in 'The Earth'?", "ans": "Benjy", "opts": ["Benjy", "Seibei", "Lomov", "Tom"], "exp": "Benjy was Johnson's son who built a thriving poultry business."}, {"id": "ec09b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "9. The Earth", "q": "Whom did Benjy marry in 'The Earth'?", "ans": "Florence", "opts": ["Florence", "Natalia", "Seema", "Clara"], "exp": "Benjy married Florence, who worked for him, against his parents' wishes."}, {"id": "ec10a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "10. India Through a Traveller's Eyes", "q": "Pearl S. Buck was an ______ writer by birth who grew up in China.", "ans": "American", "opts": ["American", "English", "Indian", "Russian"], "exp": "She was an American Nobel Laureate who visited India and admired Indian culture."}, {"id": "ec10b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "10. India Through a Traveller's Eyes", "q": "In India, Pearl S. Buck found that the people were deeply ______ .", "ans": "religious and hospitable", "opts": ["religious and hospitable", "cold and rude", "indifferent", "wealth-obsessed"], "exp": "She noted Indians' deep spirituality, hospitality, and reverence for life."}, {"id": "ec11a", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "11. A Marriage Proposal", "q": "Who are the three characters in Anton Chekhov's 'A Marriage Proposal'?", "ans": "Chubukov, Natalia, and Lomov", "opts": ["Chubukov, Natalia, and Lomov", "Benjy, Johnson, and Florence", "Nanukaka, Sohanlal, and Ratan", "Seibei, Father, and Teacher"], "exp": "Ivan Lomov comes to propose to Natalia Stepanovna, daughter of Stepan Chubukov."}, {"id": "ec11b", "sec": "en_prose", "subj": "en", "qt": "chapter", "tag": "11. A Marriage Proposal", "q": "What two things do Lomov and Natalia quarrel over in 'A Marriage Proposal'?", "ans": "Ox Meadows and their dogs (Guess & Leap)", "opts": ["Ox Meadows and their dogs (Guess & Leap)", "A gold ring and a farm", "A horse and a carriage", "A house and a pond"], "exp": "They argue fiercely over Ox Meadows and whose dog (Guess vs. Leap) is better."}, {"id": "ep12a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "1. Sweetest Love, I Do Not Goe", "q": "Who is the poet addressing in 'Sweetest Love, I Do Not Goe'?", "ans": "His wife (Anne More)", "opts": ["His wife (Anne More)", "His mother", "His sister", "The Queen"], "exp": "John Donne consoles his beloved wife before leaving on a journey."}, {"id": "ep12b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "1. Sweetest Love, I Do Not Goe", "q": "John Donne is known as the pioneer of ______ poetry.", "ans": "Metaphysical", "opts": ["Metaphysical", "Romantic", "Victorian", "War"], "exp": "John Donne is the leading Metaphysical poet."}, {"id": "ep13a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "2. Song of Myself", "q": "In 'Song of Myself', Walt Whitman celebrates ______ .", "ans": "himself and universal brotherhood", "opts": ["himself and universal brotherhood", "war and conquest", "industrial machines", "royal palaces"], "exp": "'I celebrate myself, and sing myself' — celebrating democracy and unity of all people."}, {"id": "ep13b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "2. Song of Myself", "q": "Walt Whitman's famous poetry collection is ______ .", "ans": "Leaves of Grass", "opts": ["Leaves of Grass", "The Waste Land", "Lyrical Ballads", "Songs of Innocence"], "exp": "'Leaves of Grass' (1855) is Whitman's landmark collection."}, {"id": "ep14a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "3. Now the Leaves Are Falling Fast", "q": "In 'Now the Leaves Are Falling Fast', what do 'falling leaves' symbolize?", "ans": "Human mortality and aging", "opts": ["Human mortality and aging", "Spring season", "Economic growth", "Childhood joy"], "exp": "Auden uses falling leaves as a symbol of aging, decay, and death."}, {"id": "ep14b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "3. Now the Leaves Are Falling Fast", "q": "Who are the 'whispering neighbours' in 'Now the Leaves Are Falling Fast'?", "ans": "Messengers of death", "opts": ["Messengers of death", "Village gossips", "School friends", "Travellers"], "exp": "'Whispering neighbours, left and right' symbolize agents of death."}, {"id": "ep15a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "4. Ode to Autumn", "q": "John Keats calls Autumn the 'Season of mists and ______' .", "ans": "mellow fruitfulness", "opts": ["mellow fruitfulness", "bitter cold", "falling snow", "dry storms"], "exp": "Opening line: 'Season of mists and mellow fruitfulness, Close bosom-friend of the maturing sun.'"}, {"id": "ep15b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "4. Ode to Autumn", "q": "John Keats was one of the greatest ______ poets.", "ans": "Romantic", "opts": ["Romantic", "Metaphysical", "War", "Modernist"], "exp": "Keats is a major English Romantic poet."}, {"id": "ep16a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "5. An Epitaph", "q": "In 'An Epitaph', the poet laments the death of a ______ .", "ans": "most beautiful lady of the West Country", "opts": ["most beautiful lady of the West Country", "brave soldier", "young child", "wise king"], "exp": "Walter de la Mare reflects on the fleeting nature of beauty after the lady's death."}, {"id": "ep17a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "6. The Soldier", "q": "Rupert Brooke's 'The Soldier' is a ______ of 14 lines.", "ans": "Sonnet", "opts": ["Sonnet", "Ballad", "Elegy", "Epic"], "exp": "It is a Petrarchan/Shakespearean blend war sonnet written during WWI."}, {"id": "ep17b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "6. The Soldier", "q": "In 'The Soldier', if the poet dies in a foreign field, that corner will be 'for ever ______' .", "ans": "England", "opts": ["England", "France", "India", "Rome"], "exp": "'There's some corner of a foreign field / That is for ever England.'"}, {"id": "ep18a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "7. Macavity: The Mystery Cat", "q": "Macavity is called the 'Hidden ______' by T. S. Eliot.", "ans": "Paw", "opts": ["Paw", "Tail", "Eye", "Shadow"], "exp": "'Macavity's a Mystery Cat: he's called the Hidden Paw.'"}, {"id": "ep18b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "7. Macavity: The Mystery Cat", "q": "Macavity baffles even ______ Yard.", "ans": "Scotland", "opts": ["Scotland", "London", "Oxford", "Harvard"], "exp": "'For he's the master criminal who can defy the Law. He's the bafflement of Scotland Yard.'"}, {"id": "ep19a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "8. Fire-Hymn", "q": "Keki N. Daruwalla belonged to which religion mentioned in 'Fire-Hymn'?", "ans": "Zoroastrian (Parsi)", "opts": ["Zoroastrian (Parsi)", "Buddhist", "Jain", "Sikh"], "exp": "As a Parsi (Zoroastrian), he felt guilty for consigning his first-born to fire instead of the Tower of Silence."}, {"id": "ep20a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "9. Snake", "q": "What colour was the snake in D. H. Lawrence's poem 'Snake'?", "ans": "Yellow-brown (earth-brown / golden)", "opts": ["Yellow-brown (earth-brown / golden)", "Jet black", "Bright green", "Pure white"], "exp": "The snake was earth-brown, earth-golden, and came to drink at the poet's water-trough in Sicily."}, {"id": "ep20b", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "9. Snake", "q": "Why did the poet throw a clumsy log at the snake?", "ans": "Due to the voice of his education", "opts": ["Due to the voice of his education", "Out of hunger", "To catch it", "Because it bit him"], "exp": "The 'voice of his education' told him that golden snakes in Sicily are venomous and must be killed."}, {"id": "ep21a", "sec": "en_poetry", "subj": "en", "qt": "chapter", "tag": "10. My Grandmother's House", "q": "In 'My Grandmother's House', what happened to the house after the grandmother died?", "ans": "It withdrew into silence and snakes moved among books", "opts": ["It withdrew into silence and snakes moved among books", "It was turned into a school", "It was sold to a king", "It burned down"], "exp": "Kamala Das writes that the house withdrew into silence and snakes moved among books."}];
+  var EN_GRM = [{"id": "eg01", "sec": "en_grm_modal", "tag": "Modal Verbs", "q": "We ______ respect our elders. (Moral duty)", "ans": "ought to / should", "opts": ["ought to / should", "might", "can", "would"], "exp": "'Should' or 'ought to' expresses moral duty or obligation."}, {"id": "eg02", "sec": "en_grm_modal", "tag": "Modal Verbs", "q": "______ I come in, Sir? (Formal permission)", "ans": "May", "opts": ["May", "Must", "Will", "Shall"], "exp": "'May' is used for polite/formal permission."}, {"id": "eg03", "sec": "en_grm_modal", "tag": "Modal Verbs", "q": "It ______ rain today; the sky is cloudy. (Possibility)", "ans": "may", "opts": ["may", "must", "ought", "used to"], "exp": "'May' indicates possibility."}, {"id": "eg04", "sec": "en_grm_modal", "tag": "Modal Verbs", "q": "You ______ obey traffic rules. (Strong obligation)", "ans": "must", "opts": ["must", "could", "might", "would"], "exp": "'Must' expresses necessity or strong obligation."}, {"id": "eg05", "sec": "en_grm_modal", "tag": "Modal Verbs", "q": "When I was young, I ______ swim across the river. (Past ability)", "ans": "could", "opts": ["could", "may", "must", "shall"], "exp": "'Could' is the past tense of 'can' for past ability."}, {"id": "eg06", "sec": "en_grm_voice", "tag": "Voice (Active/Passive)", "q": "Passive voice of: 'She writes a letter.'", "ans": "A letter is written by her.", "opts": ["A letter is written by her.", "A letter was written by her.", "A letter is being written by her.", "A letter has been written by her."], "exp": "Simple Present Active (V1/V5) -> Passive (is/am/are + V3)."}, {"id": "eg07", "sec": "en_grm_voice", "tag": "Voice (Active/Passive)", "q": "Passive voice of: 'Ram killed Ravana.'", "ans": "Ravana was killed by Ram.", "opts": ["Ravana was killed by Ram.", "Ravana is killed by Ram.", "Ravana had killed by Ram.", "Ravana was being killed by Ram."], "exp": "Simple Past Active (V2) -> Passive (was/were + V3)."}, {"id": "eg08", "sec": "en_grm_voice", "tag": "Voice (Active/Passive)", "q": "Passive voice of: 'Open the door.'", "ans": "Let the door be opened.", "opts": ["Let the door be opened.", "The door is opened.", "Let the door opened.", "You are open the door."], "exp": "Imperative sentence -> Let + object + be + V3."}, {"id": "eg09", "sec": "en_grm_voice", "tag": "Voice (Active/Passive)", "q": "Passive voice of: 'He is reading a book.'", "ans": "A book is being read by him.", "opts": ["A book is being read by him.", "A book was being read by him.", "A book is read by him.", "A book has been read by him."], "exp": "Present Continuous -> is/am/are + being + V3."}, {"id": "eg10", "sec": "en_grm_narr", "tag": "Narration (Direct/Indirect)", "q": "Indirect speech of: He said, 'I am busy.'", "ans": "He said that he was busy.", "opts": ["He said that he was busy.", "He said that I am busy.", "He told that he is busy.", "He says that he was busy."], "exp": "Reporting verb in past ('said') changes 'am' to 'was' and 'I' to 'he'."}, {"id": "eg11", "sec": "en_grm_narr", "tag": "Narration (Direct/Indirect)", "q": "Indirect speech of: The teacher said, 'The earth moves round the sun.'", "ans": "The teacher said that the earth moves round the sun.", "opts": ["The teacher said that the earth moves round the sun.", "The teacher said that the earth moved round the sun.", "The teacher told that the earth was moving.", "The teacher asked if the earth moves."], "exp": "Universal truths do not change tense in indirect speech."}, {"id": "eg12", "sec": "en_grm_narr", "tag": "Narration (Direct/Indirect)", "q": "Indirect speech of: She said to me, 'Where do you live?'", "ans": "She asked me where I lived.", "opts": ["She asked me where I lived.", "She asked me where did I live.", "She told me where I live.", "She said me where I lived."], "exp": "Wh-question: 'said to' -> 'asked', assertive word order (subject + V2)."}, {"id": "eg13", "sec": "en_grm_tense", "tag": "Tense & Verb Forms", "q": "He ______ to Patna yesterday.", "ans": "went", "opts": ["went", "goes", "will go", "has gone"], "exp": "'Yesterday' takes Simple Past (V2 = went)."}, {"id": "eg14", "sec": "en_grm_tense", "tag": "Tense & Verb Forms", "q": "It ______ raining since morning.", "ans": "has been", "opts": ["has been", "is", "was", "will"], "exp": "'Since morning' takes Present Perfect Continuous (has/have been + V-ing)."}, {"id": "eg15", "sec": "en_grm_tense", "tag": "Tense & Verb Forms", "q": "Neither Ram nor his friends ______ present.", "ans": "were", "opts": ["were", "was", "is", "has"], "exp": "With 'neither...nor', the verb agrees with the nearer subject ('friends' -> plural 'were')."}, {"id": "eg16", "sec": "en_grm_tense", "tag": "Tense & Verb Forms", "q": "Slow and steady ______ the race.", "ans": "wins", "opts": ["wins", "win", "winning", "won"], "exp": "Compound singular subject expressing one idea takes singular verb ('wins')."}, {"id": "eg17", "sec": "en_grm_prep", "tag": "Prepositions", "q": "He is fond ______ music.", "ans": "of", "opts": ["of", "in", "at", "on"], "exp": "'Fond' is always followed by 'of'."}, {"id": "eg18", "sec": "en_grm_prep", "tag": "Prepositions", "q": "The cat jumped ______ the table.", "ans": "upon / onto", "opts": ["upon / onto", "in", "with", "by"], "exp": "Motion onto a surface uses 'upon' or 'onto'."}, {"id": "eg19", "sec": "en_grm_prep", "tag": "Prepositions", "q": "He died ______ cancer.", "ans": "of", "opts": ["of", "from", "by", "with"], "exp": "'Die of' is used for diseases (cancer, fever, etc.)."}, {"id": "eg20", "sec": "en_grm_prep", "tag": "Prepositions", "q": "I prefer coffee ______ tea.", "ans": "to", "opts": ["to", "than", "from", "over"], "exp": "'Prefer' is followed by 'to' (not 'than')."}, {"id": "eg21", "sec": "en_grm_art", "tag": "Articles (a/an/the)", "q": "He is ______ honest man.", "ans": "an", "opts": ["an", "a", "the", "no article"], "exp": "'Honest' starts with a silent 'h' (vowel sound 'o'), so 'an' is used."}, {"id": "eg22", "sec": "en_grm_art", "tag": "Articles (a/an/the)", "q": "She is ______ university student.", "ans": "a", "opts": ["a", "an", "the", "no article"], "exp": "'University' starts with a consonant 'yu' sound, so 'a' is used."}, {"id": "eg23", "sec": "en_grm_art", "tag": "Articles (a/an/the)", "q": "______ Ganga is a sacred river.", "ans": "The", "opts": ["The", "A", "An", "No article"], "exp": "Names of rivers take the definite article 'The'."}, {"id": "eg24", "sec": "en_grm_vocab", "tag": "Synonyms & Antonyms", "q": "Antonym of 'Ancient' is ______ .", "ans": "Modern", "opts": ["Modern", "Old", "Past", "Antique"], "exp": "Ancient = old; Modern = new/contemporary."}, {"id": "eg25", "sec": "en_grm_vocab", "tag": "Synonyms & Antonyms", "q": "Synonym of 'Courage' is ______ .", "ans": "Bravery", "opts": ["Bravery", "Fear", "Cowardice", "Weakness"], "exp": "Courage and bravery mean fearlessness."}, {"id": "eg26", "sec": "en_grm_vocab", "tag": "Synonyms & Antonyms", "q": "Correct spelling among the following:", "ans": "Committee", "opts": ["Committee", "Comittee", "Commitee", "Comitee"], "exp": "Correct spelling: C-O-M-M-I-T-T-E-E (double m, double t, double e)."}];
+  var EN_LOV = [{"c": "1. Indian Civilisation & Culture", "qs": [{"q": "How is Indian civilisation different from European civilisation?", "a": "Indian civilisation elevates moral being and teaches self-restraint, whereas European civilisation tends to propagate immorality and focuses on material luxuries."}, {"q": "Why does Gandhi call the mind a 'restless bird'?", "a": "Because the more the mind gets, the more it wants, and it still remains unsatisfied. Therefore, our ancestors set a limit to our indulgences."}]}, {"c": "2. Bharat Is My Home", "qs": [{"q": "Why does Dr. Zakir Hussain call India 'the young state of an ancient people'?", "a": "Because India became an independent republic recently (1947/1950), yet its people have a continuous, rich cultural heritage thousands of years old."}, {"q": "What did Dr. Zakir Hussain pledge himself to?", "a": "He pledged himself to the loyalty of India's past culture and to the service of the totality of India's culture without distinction of caste, colour, or creed."}]}, {"c": "3. A Pinch of Snuff", "qs": [{"q": "How did Nanukaka impress Sohanlal Ratiram and the Welfare Minister?", "a": "Nanukaka used clever wit, name-dropping, a hired luxury car, and posed as a hereditary astrologer to the Maharaja of Ninnore to get an immediate appointment with the Minister."}]}, {"c": "4. I Have a Dream", "qs": [{"q": "What was Martin Luther King Jr.'s dream for America?", "a": "He dreamed that one day America would rise up and live out its creed that all men are created equal, and his children would be judged by the content of their character, not the colour of their skin."}]}, {"c": "5. Ideas That Have Helped Mankind", "qs": [{"q": "How did the invention of fire and language help early humans?", "a": "Language allowed knowledge and experience to be passed from one generation to the next, while fire kept wild beasts away, cooked food, and provided warmth."}]}, {"c": "6. The Artist", "qs": [{"q": "Why did Seibei's father smash his gourds?", "a": "Seibei's ethics teacher caught him polishing a gourd during class and complained to his mother. Angry at his son's obsession, Seibei's father smashed all his gourds with a hammer."}]}, {"c": "7. A Child Is Born", "qs": [{"q": "How are childbirth customs in traditional societies different from Western societies?", "a": "In traditional societies, childbirth is a joyful family and community affair where the mother receives emotional and practical support at her mother's home, unlike isolated hospital births in the West."}]}, {"c": "8. How Free Is The Press", "qs": [{"q": "Why does Dorothy L. Sayers say that the press is not completely free?", "a": "Because newspapers depend heavily on revenue from advertisers and the personal/political interests of wealthy proprietors, which prevents them from printing anything that offends either group."}]}, {"c": "9. The Earth", "qs": [{"q": "How did Benjy treat his parents in the end?", "a": "After marrying Florence and buying his parents' mortgaged land, Benjy grew cold and selfish. Eventually, he drove his ageing parents out of their own house in his van."}]}, {"c": "10. India Through a Traveller's Eyes", "qs": [{"q": "What impressed Pearl S. Buck most about Indian people and villages?", "a": "She was deeply impressed by the warmth, hospitality, strong family bonds, cleanliness in village homes, and deep spiritual faith of ordinary Indians despite poverty."}]}, {"c": "11. A Marriage Proposal", "qs": [{"q": "Why does Lomov come to Chubukov's house, and why do they quarrel?", "a": "Lomov comes to propose marriage to Natalia, but before he can propose, they quarrel bitterly over the ownership of Ox Meadows and later over whose hunting dog (Guess or Leap) is superior."}]}, {"c": "P1. Sweetest Love, I Do Not Goe", "qs": [{"q": "Why does John Donne want to go away from his beloved?", "a": "Not because he is tired of her or seeks a fitter love, but because he knows death will part them someday and wants to rehearse short separations cheerfully."}]}, {"c": "P2. Song of Myself", "qs": [{"q": "What does Walt Whitman mean by 'every atom belonging to me as good belongs to you'?", "a": "He expresses universal brotherhood and equality—all human beings share the same life force, nature, and essence."}]}, {"c": "P3. Now the Leaves Are Falling Fast", "qs": [{"q": "What is the central theme of 'Now the Leaves Are Falling Fast'?", "a": "The poem depicts human mortality, frustration, and the inevitability of aging and death, while offering a ray of hope through the white waterfall on the mountain."}]}, {"c": "P4. Ode to Autumn", "qs": [{"q": "How does John Keats personify Autumn in the second stanza?", "a": "Keats personifies Autumn as a harvester sitting carelessly on a granary floor, a reaper asleep on a half-reaped furrow, a gleaner crossing a brook, and a cider-presser watching the last oozings."}]}, {"c": "P5. An Epitaph", "qs": [{"q": "What does Walter de la Mare say about beauty in 'An Epitaph'?", "a": "He says that physical beauty is temporary ('Beauty vanishes; beauty passes'), and asks who will remember the beautiful lady of the West Country after he himself dies."}]}, {"c": "P6. The Soldier", "qs": [{"q": "How does Rupert Brooke express his patriotism in 'The Soldier'?", "a": "He says that if he dies in a foreign land, that piece of earth will become 'for ever England' because his body was shaped, blessed, and nurtured by England."}]}, {"c": "P7. Macavity: The Mystery Cat", "qs": [{"q": "Why is Macavity called 'a fiend in feline shape'?", "a": "Because he commits every kind of crime—from looting the larder to stealing secret treaties—yet always vanishes before the police or Scotland Yard can catch him."}]}, {"c": "P8. Fire-Hymn", "qs": [{"q": "Why did Keki N. Daruwalla feel guilty at the burning ghat?", "a": "Because as a Zoroastrian (Parsi) who worships fire, he broke his religious custom by consigning his dead first-born child to the flames when the Tower of Silence was a thousand miles away."}]}, {"c": "P9. Snake", "qs": [{"q": "Why did the poet regret throwing a log at the snake?", "a": "Because the snake had come peacefully like a guest to drink water, and the poet realized his act was mean and vulgar, driven by human prejudice rather than real danger."}]}, {"c": "P10. My Grandmother's House", "qs": [{"q": "What does Kamala Das remember about her grandmother's house?", "a": "She remembers the unconditional love she received there as a child; after her grandmother's death, the house fell silent and cold, and she now begs for love at strangers' doors."}]}];
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -2718,7 +2813,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
   function loadJ(k,d){ try{ var v=localStorage.getItem("bseb_m_"+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
 
-  var curSubj = loadP("subj", "all"); // "all" | "hi" | "en"
+  var curSubj = loadP("subj", "all");
   var soundOn = loadP("sound","1") !== "0";
   var actx = null;
   function tone(type){
@@ -2734,7 +2829,19 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     }catch(e){}
   }
 
-  // Add Home + Writers buttons to original topbar & drawer
+  // Exact tile clickers (FIXED: never confuse 'लंबे प्रश्न' with 'नोट्स' PDF viewer!)
+  function clickOrigTile(type){
+    var ts = document.querySelectorAll(".drawer .tiles .tile");
+    for(var i=0;i<ts.length;i++){
+      var txt = ts[i].textContent || "";
+      if(type==="pdf" && txt.indexOf("नोट्स")!==-1 && txt.indexOf("लंबे प्रश्न")===-1){ ts[i].click(); return true; }
+      if(type==="lov" && txt.indexOf("लंबे प्रश्न")!==-1){ ts[i].click(); return true; }
+      if(type==="grm" && txt.indexOf("व्याकरण")!==-1){ ts[i].click(); return true; }
+    }
+    return false;
+  }
+
+  // Add Home button to original topbar & drawer
   try{
     var tb = document.querySelector(".app .topbar");
     if (tb && !$("upOrigHomeBtn")){
@@ -2753,7 +2860,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     }
   }catch(e){}
 
-  // Add Hindi / English filter bar inside PDF Notes Overlay (#nov)
+  // Filter bar inside #nov (PDF Viewer)
   try{
     var novBody = $("novBody");
     var novTop = document.querySelector(".nov-top");
@@ -2771,8 +2878,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
           bs[j].style.color = on ? "#fff" : "var(--ink2)";
           bs[j].style.borderColor = on ? "var(--accent)" : "var(--line)";
         }
-        var els = novBody.children;
-        var showGrp = true;
+        var els = novBody.children, showGrp = true;
         for(var i=0;i<els.length;i++){
           var el = els[i];
           if(el.classList.contains("nov-group")){
@@ -2788,7 +2894,6 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
       };
       var nbs = nf.querySelectorAll("button");
       for(var k=0;k<nbs.length;k++) nbs[k].addEventListener("click", function(){ filterNotes(this.getAttribute("data-nf")); });
-      // Hook into Notes open so it applies curSubj automatically
       var origMut = new MutationObserver(function(){
         if($("nov").classList.contains("on") && !novBody.classList.contains("viewing")){
           nf.style.display = "flex";
@@ -2812,32 +2917,44 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     for(var j=0;j<hiOnly.length;j++) hiOnly[j].style.display = (s==="en") ? "none" : "flex";
 
     if(s==="en"){
-      $("upTopSub").textContent = "English Rainbow Part 2 · 21 Chapters & PDF Notes";
-      $("upHeroBadge").textContent = "✨ BSEB Class 12 · English Rainbow Part 2";
-      $("upHeroTitle").textContent = "English Prose & Poetry — Notes & Writers";
+      $("upTopSub").textContent = "English Rainbow Part 2 · 21 Chapters, Grammar, Q&A & PDFs";
+      $("upHeroBadge").textContent = "✨ DIGICATION · English Rainbow Part 2";
+      $("upHeroTitle").textContent = "English Prose, Poetry, Grammar & Notes";
       $("upAnimTag").textContent = "21 CHAPTERS";
-      $("upCWritersT").textContent = "English Writers, Poets & Dates (21)";
-      $("upCWritersS").textContent = "105 MCQ + Genres + Born & Death Practice";
+      $("upCWritersT").textContent = "English Chapter & Writers Quiz (21)";
+      $("upCWritersS").textContent = "Textbook MCQs + Writers, Poets, Genres, DOB & Death";
       $("upCNotesT").textContent = "English PDF Notes (21 Chapters + Sheet)";
       $("upCNotesS").textContent = "11 Prose + 10 Poetry PDFs + Writers Table";
+      $("upCGrmT").textContent = "English Grammar (8 Topics)";
+      $("upCGrmS").textContent = "Modals, Voice, Narration, Tense, Prepositions, Articles";
+      $("upCLongT").textContent = "English Long & Short Questions (21)";
+      $("upCLongS").textContent = "Chapter-wise Q&A for all Prose & Poetry chapters";
     } else if(s==="hi"){
       $("upTopSub").textContent = "हिंदी दिगंत भाग 2 · 29 पाठ, व्याकरण व PDF नोट्स";
-      $("upHeroBadge").textContent = "✨ BSEB Class 12 · हिंदी दिगंत भाग 2";
+      $("upHeroBadge").textContent = "✨ DIGICATION · हिंदी दिगंत भाग 2";
       $("upHeroTitle").textContent = "हिंदी गद्य, पद्य, प्रतिपूर्ति और व्याकरण";
       $("upAnimTag").textContent = "29 CHAPTERS";
       $("upCWritersT").textContent = "हिंदी लेखक, कवि, विधा और तिथि (29)";
       $("upCWritersS").textContent = "145 MCQ + लेखक–तिथि अभ्यास";
       $("upCNotesT").textContent = "हिंदी PDF नोट्स (29 अध्याय + तालिका)";
       $("upCNotesS").textContent = "गद्य (13) + पद्य (13) + प्रतिपूर्ति (3) PDF";
+      $("upCGrmT").textContent = "हिंदी व्याकरण (Grammar)";
+      $("upCGrmS").textContent = "संधि, समास, उपसर्ग-प्रत्यय, लिंग, मुहावरे आदि";
+      $("upCLongT").textContent = "हिंदी लंबे प्रश्न (29 पाठ)";
+      $("upCLongS").textContent = "अध्याय-वार महत्वपूर्ण दीर्घ उत्तरीय प्रश्नोत्तर";
     } else {
-      $("upTopSub").textContent = "हिंदी (29) + English (21) · 50 PDF Notes & Practice";
-      $("upHeroBadge").textContent = "✨ BSEB Class 12 · Hindi + English Mastery";
+      $("upTopSub").textContent = "हिंदी (29) + English (21) · Complete Board App";
+      $("upHeroBadge").textContent = "✨ DIGICATION · Hindi + English";
       $("upHeroTitle").textContent = "हिंदी दिगंत + English Rainbow अभ्यास";
       $("upAnimTag").textContent = "50 CHAPTERS";
-      $("upCWritersT").textContent = "Writers, Poets & Dates Practice";
-      $("upCWritersS").textContent = "Hindi + English (250 MCQ + जन्म–निधन, विधा)";
+      $("upCWritersT").textContent = "Writers, Poets & Chapter Quiz";
+      $("upCWritersS").textContent = "Hindi + English MCQ + जन्म–निधन, विधा";
       $("upCNotesT").textContent = "All Chapter PDF Notes (50+ PDFs)";
       $("upCNotesS").textContent = "29 हिंदी + 21 English (Prose & Poetry) + Sheets";
+      $("upCGrmT").textContent = "Grammar Practice (व्याकरण / English)";
+      $("upCGrmS").textContent = "हिंदी व्याकरण व English Grammar (Modals, Voice, Tense)";
+      $("upCLongT").textContent = "Long Questions (Chapter-wise)";
+      $("upCLongS").textContent = "हिंदी लंबे प्रश्न (29) + English Q&A (21)";
     }
   }
   var sbs = $("upSubjSeg").querySelectorAll("button");
@@ -2873,24 +2990,36 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     $("upWriterApp").classList.remove("on");
     $("upWResOv").classList.remove("on");
     $("upWTableOv").classList.remove("on");
+    $("upEnLov").classList.remove("on");
+    closeWDrawer();
     $("upHome").classList.add("on");
     renderProf();
   }
   function closeHome(){ $("upHome").classList.remove("on"); }
 
-  $("upHomeMenuBtn").addEventListener("click", function(){ closeHome(); if(typeof openDrawer==="function") openDrawer(); });
-  $("upThemeBtn").addEventListener("click", function(){
+  $("upHomeMenuBtn").addEventListener("click", function(){
+    if(curSubj === "en"){ startWriters("en_all", "all", "practice", 20); openWDrawer(); }
+    else { closeHome(); if(typeof openDrawer==="function") openDrawer(); }
+  });
+  function toggleTheme(){
     var cur = document.documentElement.getAttribute("data-theme");
     var nxt = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", nxt);
     if($("themeSw")) $("themeSw").classList.toggle("on", nxt === "dark");
+    if($("upWThemeSw")) $("upWThemeSw").classList.toggle("on", nxt === "dark");
     try{ localStorage.setItem("theme", nxt); }catch(e){}
-  });
-  $("upSoundBtn").addEventListener("click", function(){
+  }
+  $("upThemeBtn").addEventListener("click", toggleTheme);
+  $("upWThemeSw").addEventListener("click", toggleTheme);
+  function toggleSound(){
     soundOn = !soundOn; saveP("sound", soundOn?"1":"0");
-    this.innerHTML = soundOn ? "&#128266;" : "&#128263;";
-  });
+    $("upSoundBtn").innerHTML = soundOn ? "&#128266;" : "&#128263;";
+    $("upWSoundSw").classList.toggle("on", soundOn);
+  }
+  $("upSoundBtn").addEventListener("click", toggleSound);
+  $("upWSoundSw").addEventListener("click", toggleSound);
   $("upSoundBtn").innerHTML = soundOn ? "&#128266;" : "&#128263;";
+  $("upWSoundSw").classList.toggle("on", soundOn);
 
   // Profile modal
   var pAv = (prof && prof.av) ? prof.av : "🎓";
@@ -2917,11 +3046,12 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     saveP("profile", prof); $("upProfModal").classList.remove("on"); renderProf();
   });
 
-  // Build 250 Writers Questions
+  // Build Unified Question Bank (Writers/Dates + English Chapter MCQs + English Grammar)
   var WSECTIONS = [
-    {id:"all",name:"All (50)"},{id:"hi_all",name:"हिंदी सभी (29)"},{id:"hi_gadya",name:"गद्य (13)"},
-    {id:"hi_prat",name:"प्रतिपूर्ति (3)"},{id:"hi_padya",name:"पद्य (13)"},{id:"en_all",name:"English All (21)"},
-    {id:"en_prose",name:"Eng Prose (11)"},{id:"en_poetry",name:"Eng Poetry (10)"}
+    {id:"all",name:"All Combined"},{id:"en_all",name:"English All (Prose + Poetry)"},
+    {id:"en_prose",name:"English Prose (1–11)"},{id:"en_poetry",name:"English Poetry (1–10)"},
+    {id:"en_grm",name:"English Grammar (8 Topics)"},{id:"hi_all",name:"हिंदी सभी (29)"},
+    {id:"hi_gadya",name:"हिंदी गद्य (13)"},{id:"hi_prat",name:"हिंदी प्रतिपूर्ति (3)"},{id:"hi_padya",name:"हिंदी पद्य (13)"}
   ];
   function pickD(pool, cv, fld, n){
     var seen={}; seen[cv]=true; var out=[], sh=shuffle(pool);
@@ -2947,11 +3077,68 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
       {id:e.id+"_dod",sec:e.sec,subj:e.subj,qt:"dod",tag:e.secName,q:"When did "+e.au+" (‘"+e.ch+"’) die?",ans:e.dod,opts:[e.dod].concat(pickD(ss,e.dod,"dod",3)),exp:exp}
     ];
     WQS = WQS.concat(arr);
-    for(var k=0;k<arr.length;k++) WQMAP[arr[k].id] = arr[k];
+  }
+  WQS = WQS.concat(EN_CHAPS);
+  for(var g=0;g<EN_GRM.length;g++){
+    var gg = EN_GRM[g];
+    WQS.push({id:gg.id, sec:"en_grm", subj:"en", qt:"chapter", tag:"English Grammar · "+gg.tag, q:gg.q, ans:gg.ans, opts:gg.opts, exp:gg.exp});
+  }
+  for(var k=0;k<WQS.length;k++) WQMAP[WQS[k].id] = WQS[k];
+
+  // Writers / English Quiz Engine + Side Drawer
+  var ws = {sec:"all",qt:"all",mode:"practice",limit:20,pool:[],idx:0,ans:{},showExp:{},sub:false,tSec:0,tH:null};
+  function openWDrawer(){ $("upWDrawer").classList.add("open"); $("upWScrim").classList.add("show"); renderWDrawer(); }
+  function closeWDrawer(){ $("upWDrawer").classList.remove("open"); $("upWScrim").classList.remove("show"); }
+  $("upWMenuBtn").addEventListener("click", openWDrawer);
+  $("upWCloseDrw").addEventListener("click", closeWDrawer);
+  $("upWScrim").addEventListener("click", closeWDrawer);
+
+  function renderWDrawer(){
+    var ch = "";
+    for(var i=0;i<WSECTIONS.length;i++){
+      var s=WSECTIONS[i];
+      ch += '<button class="chitem'+(ws.sec===s.id?' on':'')+'" data-sec="'+s.id+'" type="button"><span class="nm">'+esc(s.name)+'</span></button>';
+    }
+    $("upWChList").innerHTML = ch;
+    var bs = $("upWChList").querySelectorAll(".chitem");
+    for(var j=0;j<bs.length;j++){
+      bs[j].addEventListener("click", function(){ closeWDrawer(); startWriters(this.getAttribute("data-sec"), ws.qt, "practice", ws.limit); });
+    }
+    var ph = "", tot = ws.pool.length;
+    for(var p=0;p<tot;p++){
+      var q = ws.pool[p], cls = "pcell";
+      if(p===ws.idx) cls+=" active";
+      else if(ws.ans[q.id]!==undefined) cls += (ws.ans[q.id]===q.ans) ? " done" : " wrong";
+      ph += '<button class="'+cls+'" data-i="'+p+'" type="button">'+(p+1)+'</button>';
+    }
+    $("upWPalette").innerHTML = ph;
+    var pbs = $("upWPalette").querySelectorAll(".pcell");
+    for(var k=0;k<pbs.length;k++){
+      pbs[k].addEventListener("click", function(){ ws.idx=+this.getAttribute("data-i"); closeWDrawer(); renderW(); });
+    }
   }
 
-  // Writers Quiz Engine
-  var ws = {sec:"all",qt:"all",mode:"practice",limit:20,pool:[],idx:0,ans:{},showExp:{},sub:false,tSec:0,tH:null};
+  var wtChips = $("upWTypeChips").querySelectorAll("button");
+  for(var i=0;i<wtChips.length;i++){
+    wtChips[i].addEventListener("click", function(){
+      for(var j=0;j<wtChips.length;j++) wtChips[j].classList.remove("on");
+      this.classList.add("on"); closeWDrawer(); startWriters(ws.sec, this.getAttribute("data-qt"), "practice", ws.limit);
+    });
+  }
+  var wsChips = $("upWSetChips").querySelectorAll("button");
+  for(var i=0;i<wsChips.length;i++){
+    wsChips[i].addEventListener("click", function(){
+      for(var j=0;j<wsChips.length;j++) wsChips[j].classList.remove("on");
+      this.classList.add("on"); closeWDrawer(); startWriters(ws.sec, ws.qt, "practice", +this.getAttribute("data-n"));
+    });
+  }
+  $("upWDHome").addEventListener("click", openHome);
+  $("upWDRes").addEventListener("click", function(){ closeWDrawer(); submitWExam(); });
+  $("upWDTable").addEventListener("click", function(){ closeWDrawer(); openMasterTable(); });
+  $("upWDNotes").addEventListener("click", function(){ closeWDrawer(); clickOrigTile("pdf"); });
+  $("upWDLong").addEventListener("click", function(){ closeWDrawer(); openEnLov(); });
+  $("upWDRestart").addEventListener("click", function(){ closeWDrawer(); startWriters(ws.sec, ws.qt, ws.mode, ws.limit); });
+
   function stopWTimer(){ if(ws.tH){clearInterval(ws.tH);ws.tH=null;} $("upWTimer").classList.remove("on"); }
   function startWTimer(m){
     stopWTimer(); ws.tSec = m*60; $("upWTimer").classList.add("on");
@@ -2987,6 +3174,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     if(mode==="exam15") startWTimer(15);
     closeHome();
     $("upWriterApp").classList.add("on");
+    $("upWTtl").textContent = sec==="en_grm" ? "English Grammar" : (sec.indexOf("en")===0 ? "English Practice" : "DIGICATION Practice");
     renderW();
   }
 
@@ -2997,7 +3185,7 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
     $("upWProg").style.width = (tot?Math.round((done/tot)*100):0) + "%";
     if(!tot){
       $("upWQLabel").textContent="EMPTY"; $("upWQTag").textContent="";
-      $("upWQBox").innerHTML='<div style="text-align:center;padding:34px 10px;color:var(--ink2)">कोई गलत प्रश्न बाकी नहीं है! 🎉</div>';
+      $("upWQBox").innerHTML='<div style="text-align:center;padding:34px 10px;color:var(--ink2)">कोई प्रश्न बाकी नहीं है! 🎉</div>';
       $("upWPrev").disabled=true; $("upWNext").disabled=true; return;
     }
     var q = ws.pool[ws.idx], ch = ws.ans[q.id], isEx = ws.mode==="exam15" && !ws.sub, ansd = ch!==undefined, lock = isEx?false:ansd, lets=["A","B","C","D"];
@@ -3069,6 +3257,38 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
   $("upWRHome").addEventListener("click", openHome);
   $("upWRAgain").addEventListener("click", function(){ $("upWResOv").classList.remove("on"); startWriters(ws.sec,ws.qt,ws.mode,ws.limit); });
 
+  // English Long & Short Questions
+  var enLovIdx = 0;
+  function renderEnLov(){
+    var th = "";
+    for(var i=0;i<EN_LOV.length;i++){
+      th += '<button type="button" class="'+(i===enLovIdx?'on':'')+'" data-i="'+i+'">'+esc(EN_LOV[i].c)+'</button>';
+    }
+    $("upEnLovTabs").innerHTML = th;
+    var tbs = $("upEnLovTabs").querySelectorAll("button");
+    for(var j=0;j<tbs.length;j++){
+      tbs[j].addEventListener("click", function(){ enLovIdx=+this.getAttribute("data-i"); renderEnLov(); });
+    }
+    var item = EN_LOV[enLovIdx], bh = "";
+    for(var k=0;k<item.qs.length;k++){
+      var qa = item.qs[k];
+      bh += '<div class="up-qa-card"><div class="up-qa-q">'+(k+1)+'. '+esc(qa.q)+'</div>'+
+            '<button class="chip up-qa-btn" type="button">Show answer</button>'+
+            '<div class="up-qa-a">'+esc(qa.a)+'</div></div>';
+    }
+    $("upEnLovBody").innerHTML = bh;
+    var qbs = $("upEnLovBody").querySelectorAll(".up-qa-btn");
+    for(var m=0;m<qbs.length;m++){
+      qbs[m].addEventListener("click", function(){
+        var a = this.nextElementSibling;
+        var sh = a.classList.toggle("show");
+        this.textContent = sh ? "Hide answer" : "Show answer";
+      });
+    }
+  }
+  function openEnLov(){ $("upEnLov").classList.add("on"); renderEnLov(); }
+  $("upEnLovClose").addEventListener("click", function(){ $("upEnLov").classList.remove("on"); });
+
   // Master Table
   var wtSubj = "all";
   function renderWT(){
@@ -3137,40 +3357,33 @@ Object.assign(window.__PDFS, {"en01": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZ
   $("upLGoBtn").addEventListener("click", function(){
     $("upLauncher").classList.remove("on");
     if(lC.mod==="writers"){ startWriters(lC.sec, lC.qt, lC.mode, lC.limit); }
+    else if(lC.mod==="en_grm"){ startWriters("en_grm", "all", "practice", 0); }
+    else if(lC.mod==="en_long"){ openEnLov(); }
     else if(lC.mod==="digant"){ closeHome(); }
-    else if(lC.mod==="grammar"){
-      closeHome();
-      var ts = document.querySelectorAll(".drawer .tiles .tile");
-      for(var i=0;i<ts.length;i++) if(ts[i].textContent.indexOf("व्याकरण")!==-1){ ts[i].click(); break; }
-    } else if(lC.mod==="long"){
-      closeHome();
-      var ts = document.querySelectorAll(".drawer .tiles .tile");
-      for(var i=0;i<ts.length;i++) if(ts[i].textContent.indexOf("लंबे प्रश्न")!==-1){ ts[i].click(); break; }
-    } else if(lC.mod==="notes"){
-      var ts = document.querySelectorAll(".drawer .tiles .tile");
-      for(var i=0;i<ts.length;i++) if(ts[i].textContent.indexOf("नोट्स")!==-1){ ts[i].click(); break; }
-    }
+    else if(lC.mod==="hi_grm"){ closeHome(); clickOrigTile("grm"); }
+    else if(lC.mod==="hi_long"){ closeHome(); clickOrigTile("lov"); }
+    else if(lC.mod==="notes"){ clickOrigTile("pdf"); }
   });
 
-  // Home quick cards
+  // Home Quick Cards (Subject-aware!)
   $("upGoWritersBtn").addEventListener("click", function(){
     var s = curSubj==="hi" ? "hi_all" : (curSubj==="en" ? "en_all" : "all");
     startWriters(s,"all","practice",20);
+  });
+  $("upGoNotesBtn").addEventListener("click", function(){ clickOrigTile("pdf"); });
+  $("upGoGrmBtn").addEventListener("click", function(){
+    if(curSubj==="en") startWriters("en_grm","all","practice",0);
+    else { closeHome(); clickOrigTile("grm"); }
+  });
+  $("upGoLongBtn").addEventListener("click", function(){
+    if(curSubj==="en") openEnLov();
+    else { closeHome(); clickOrigTile("lov"); }
   });
   $("upGoDigantBtn").addEventListener("click", closeHome);
   $("upGoMistakesBtn").addEventListener("click", function(){ startWriters("all","all","mistakes",0); });
   $("upGoExamBtn").addEventListener("click", function(){
     var s = curSubj==="hi" ? "hi_all" : (curSubj==="en" ? "en_all" : "all");
     startWriters(s,"all","exam15",30);
-  });
-  $("upGoGrmBtn").addEventListener("click", function(){
-    closeHome();
-    var ts = document.querySelectorAll(".drawer .tiles .tile");
-    for(var i=0;i<ts.length;i++) if(ts[i].textContent.indexOf("व्याकरण")!==-1){ ts[i].click(); break; }
-  });
-  $("upGoNotesBtn").addEventListener("click", function(){
-    var ts = document.querySelectorAll(".drawer .tiles .tile");
-    for(var i=0;i<ts.length;i++) if(ts[i].textContent.indexOf("नोट्स")!==-1){ ts[i].click(); break; }
   });
 
   // Init
